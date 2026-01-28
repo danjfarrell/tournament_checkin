@@ -14,7 +14,7 @@ conn = st.connection("gsheets", type=GSheetsConnection)
 
 # 2. Read 'Master' sheet for the dropdowns
 try:
-    master_df = conn.read(worksheet="Master")
+    master_df = conn.read(worksheet="master")
     
     # 3. Step 1: Select Ring
     rings = sorted(master_df["Ring"].unique())
@@ -38,9 +38,9 @@ try:
                 ])
                 
                 # Append to the 'Checkins' worksheet
-                existing_checkins = conn.read(worksheet="Checkins")
+                existing_checkins = conn.read(worksheet="checkins")
                 updated_checkins = pd.concat([existing_checkins, new_entry], ignore_index=True)
-                conn.update(worksheet="Checkins", data=updated_checkins)
+                conn.update(worksheet="checkins", data=updated_checkins)
                 
                 st.success(f"Oss! {selected_name} has been checked in for Ring {selected_ring}.")
                 st.balloons()
